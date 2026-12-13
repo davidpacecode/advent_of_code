@@ -29,7 +29,28 @@ class FulminatingFarmland
     end
     distance
   end
+
+  def max_distance
+
+    instructions = @instructions.chars
+    distance = 0
+    posn = 0
+
+    until instructions.count == 0
+      puts instructions.count
+      6.downto(1) do |i|
+        if instructions.include?(WAYPOINTS[(posn + i) % 6])
+          break
+        end
+        posn = (posn + i) % 6
+        distance += i
+        instructions.delete_at((posn + i) % 6)
+      end
+    end
+  end
+
 end
 
-puts FulminatingFarmland.new.distance_traveled
+# puts FulminatingFarmland.new.distance_traveled
 
+puts FulminatingFarmland.new.max_distance
